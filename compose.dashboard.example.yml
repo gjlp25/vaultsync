@@ -1,0 +1,20 @@
+# Optional dashboard overlay. Copy and adapt paths and user ID before use.
+# Published on loopback by default: access requires a local browser or SSH tunnel.
+services:
+  dashboard:
+    build:
+      context: .
+    image: vaultsync-dashboard:local
+    restart: unless-stopped
+    user: "1000:1000"
+    entrypoint: ["node", "/dashboard/server.cjs"]
+    command: []
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:8795:8795"
+    volumes:
+      - ./dashboard/server.cjs:/dashboard/server.cjs:ro
+      - /path/to/first/vault:/vaults/personal:ro
+      - /path/to/second/vault:/vaults/bedrijf:ro
